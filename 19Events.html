@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Events </title>
+     </head>
+<body>
+
+<!-- <style> 
+li{
+   display: flex; justify-content: center ;  align-items: center;
+} 
+</style> -->
+
+
+  <h1 style="text-align: center;">Hello, world!</h1>
+
+
+ <ul id="image">
+  <li>
+      <!-- image 1 -->
+     
+          <img src="https://images.unsplash.com/photo-1748939832727-a2f0abdff540?w=700&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHwzfHx8ZW58MHx8fHx8" class="card-img-top" id="Window" height="200px "  width=" 200px" >
+       
+           <p >Golden sunlight filters through the wooden shutter window, casting warm, dancing patterns inside. It’s a quiet moment where nature and home blend in perfect harmony.</p>
+  </li>
+  
+  <li>
+      <!-- image 2 -->
+      
+          <img src="https://images.unsplash.com/photo-1748679866476-a3d2e6c2dc70?w=700&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHwxMHx8fGVufDB8fHx8fA%3D%3D" class="card-img-top" id="Kitchen"  height="200px "  width=" 200px" >
+        
+            <p >The kitchen – the heart of the home where flavors come alive. Here, every meal tells a story and every aroma feels like comfort.</p>
+  </li>
+  
+  <li>
+
+      <!-- image 3 -->
+      
+        
+          <img src="https://plus.unsplash.com/premium_photo-1745496714251-ba97ba0f99a2?w=700&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHwyMXx8fGVufDB8fHx8fA%3D%3D" class="card-img-top" id="Lobby"   height="200px "  width=" 200px"  >
+    
+            <p >Home Lobby – a cozy space where comfort meets connection. Relax, explore, and let every corner invite you in with warmth and style.</p>
+  </li>
+
+</body>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js" integrity="sha384-j1CDi7MgGQ12Z7Qab0qlWQ/Qqz24Gc6BM0thvEMVjHnfYGF0rmFCozFSxQBxwHKO" crossorigin="anonymous"></script>
+  <script>  
+       
+    //    document.getElementById('Kitchen').onclick = function() {
+    //     alert("  Kitchen Clicked  ")
+    //    }
+  
+    // best approach and modern
+    document.getElementById('Lobby').addEventListener('click',function(){
+        alert(" Lobby Clickedd..")
+    })
+
+      document.getElementById('Window').addEventListener('click',function(e){
+        console.log(e);   // see it by clicking on console..   
+    } , false  )
+       
+    // type , timestamp , defaultPrevented
+    // target , toElement , srcElement , cureentTarget,
+    // ClientX , ClientY , screenX , screenY
+    // altkey , ctrlkey , shiftKey , keyCode , and other events from mdn
+
+    //  ...Event Propogation..
+      // do trh k event propogation hote h ek event bubbling and other is event capturing mostly event bubbling ( False ) use hota hai..
+  
+      document.getElementById('Kitchen').addEventListener('click',function(e){
+        console.log(e);   
+    } , false)    // here false is the propogation event bubbling..
+
+//    ......mini task for understandingg more    :-  by clicking on image dissappears..
+
+//  document.querySelector('#image').addEventListener( 'click', function(e){
+  // console.log(e.target);
+  // let removeIt = e.target.parentNode
+  // removeIt.remove()
+//  removeIt.parentNode.removeChild(removeIt)
+
+
+  // if we want to remove only image without  paragraph  or anythingg ..
+
+ document.querySelector('#image').addEventListener( 'click', function(e){
+    console.log(e.target.tagName);
+    if(e.target.tagName=== 'IMG') {
+       let removeIt = e.target.parentNode
+       removeIt.remove()
+    }
+ } ,false )
+
+
+
+
+  
+  </script>  
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM
+         Creatinggg</title>
+</head>
+<body  style=" background-color: #212121; color:white;">
+    
+</body>
+<script>
+   const myDiv= document.createElement('div')
+   console.log(myDiv);
+   myDiv.className ="main"
+   myDiv.id=Math.round(Math.random()*10+1)
+
+   myDiv.setAttribute("title","generate title")
+
+   myDiv.style.backgroundColor="green"
+   myDiv.style.padding="12px"   
+                     // they all not showing in web page so we have to attach that with it
+ 
+   myDiv.innerText="Chai aur Code"     // programmmers avoid this innertext to write text bcz it overwrite ... first it take refrence and then overwrite.
+const addtext = document.createTextNode("Code aur Chai")       // they preferred createtextnode  with document sohere we are ourself make a textNode directly.....Why we use this way ??it will know in future with dsa
+   myDiv.appendChild(addtext)          // appenchild means chosingchild from..
+
+   // Attaching with document
+   document.body.appendChild(myDiv)
+
+
+
+
+   //   We can practice more on it (on this div by crating) like we can make this div and add these elements and style inside the function...we can run a loop like 5 times in which i will give these background colors or thier Array or also i can  give text  run them on each and use it.  
+</script>
+
+</html>

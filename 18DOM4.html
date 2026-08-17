@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM 3</title>
+</head>
+<body style="background-color: #212121; color: white;">
+    <ul class="lang">
+        <li>JavaScript</li>
+    </ul>
+</body>
+          <!-- add list item seperatly-->                         <!-- // there are many ways to add listitems like we can select parent and add list of that child..........so make a function of addlistitem by which we can add any list items or more languages -->
+<script>
+  function addLang(langName){
+    const Li = document.createElement('Li');
+    Li.innerText = ` ${langName}`
+    document.querySelector('.lang').appendChild(Li)      // now we have to attach this langname with ul so we use queryselector to select that class in which ul is there and after for attaching with LI ( jo abhi create kara h li yani list item ) we use appendchild(Li).                          
+  }
+ addLang("python")
+ addLang("typescript")
+            
+            // sometimes this method gives optimization error in largeProjects specially....So we use another methos with the use of optimization which thoda thoda same as previous oneee .
+  function optimizlyAddLang(langNamee){
+    const newLi = document.createElement('li');
+    newLi.appendChild(document.createTextNode(langNamee))
+    document.querySelector('.lang').appendChild(newLi)
+  }
+  optimizlyAddLang('goLang')
+
+  // EDIT
+  const secondLang = document.querySelector("li:nth-child(2)")
+  // console.log(secondLang);
+  secondLang.innerText ="Mojo"
+              // another method for edit or update 2nd child text  is by creating element and replace method...
+ const newLi = document.createElement('li')            
+ newLi.textContent="MOJO"
+ secondLang.replaceWith(newLi)
+
+  // edit other example by another method outerHtml... replace the first List item Javascript with TypeScript.
+ const firstLang = document.querySelector("li:first-child")
+ firstLang.outerHTML='<li> TypeScript </li>'
+
+// REMOVEE
+ const lastLang =  document.querySelector('li:last-child')
+ lastLang.remove()
+
+</script></html>

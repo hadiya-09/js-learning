@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+      <meta charset="UTF-8">
+      <title>DOM LEARNING</title>
+</head>
+<body class="bg-black">  <style> 
+           .bg-black{
+            background-color:#212121;
+            color:white;
+           }
+        </style>
+      <div >
+            <h1 id="title" class="Heading">DOM LEARNING   <span  style="display: none;">test text</span> !</h1>
+            <p>Lorem ipsum dolor sit amet.</p>
+            <h2>Lorem ipsum dolor sit.</h2>
+            <h2>Lorem, ipsum dolor.</h2>
+            <h2>Lorem ipsum dolor sit amet.</h2>
+           <input type="password">
+
+           <ul>
+            <li>one</li>
+            <li>two</li>
+            <li>three</li>
+           </ul>
+
+      <h1>getelementbyClassName</h1>
+      
+      <ul>
+        <li class="list-item" >hey</li>
+        <li  class="list-item">hello</li>
+        <li  class="list-item">salam</li>
+        <li  class="list-item">hola!</li>
+       </ul>
+      </div>
+    
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+<!--        
+console.log(window)
+  VM154:1 Window {window: Window, self: Window, document: document, name: '', location: Location, …}
+  undefined
+console.log(document)
+      VM258:1 #document (http://127.0.0.1:5500/15DOM.html)
+      undefined
+document.getElementById('title')
+     <h1 id=​"title" class=​"Heading">​DOM LEARNING !​</h1>​
+document.getElementById('title').id
+     'title'
+document.getElementById('title').class
+     undefined
+document.getElementById('title').className
+    'Heading'
+document.getElementById('title').getAttribute
+    ƒ getAttribute() { [native code] }
+document.getElementById('title').getAttribute()                 // we cannot access attribute bcz we here dont tell which attribute we want...
+   VM570:1 Uncaught TypeError: Failed to execute 'getAttribute' on 'Element': 1 argument required, but only 0 present.
+    at <anonymous>:1:34
+    (anonymous) @ VM570:1                         
+document.getElementById('title').getAttribute('id')
+    'title'
+document.getElementById('title').getAttribute('class')
+    'Heading'
+
+    // we can set attributes just like set attribute...
+document.getElementById('title').setAttribute('class','test')
+    undefined                      // here we have to set the  value like test...it always overwrite...if we want to set class name we have to set it ( bht log previous attribute ko overwrite krdete hai like jo class ka name tha wahi direct pass krdete hai hume test then class ka name bhi dena hoga)  set class name like test heading..
+
+document.getElementById('title')
+    <h1 id=​"title" class=​"test heading">​DOM LEARNING !​</h1>​
+    const titlee= document.getElementById('title')
+    undefined                               // for easy acces we are storing this getelementbyId title in other variable titlee..
+
+titlee.textContent
+    'DOM LEARNING !'                        
+titlee.innerText
+    'DOM LEARNING !'
+titlee.innerHTML                           
+    'DOM LEARNING !'
+                        //  these three gives same thing but they are diffrent... bcz   by adding ( <span  style="display: none;">test text</span> )other text with styling tags in the line of code.. textContent will show all span style tag  etc hidden in the text but the innerText will show onlyyy the text which is visiblee.. without all other added tag texts.. and  innerHTML gives all the value of html with text with all tags
+
+document.querySelector
+   ƒ querySelector() { [native code] }
+document.querySelector('h1')
+   <h1 id=​"title" class=​"Heading">​…​</h1>​          //  queryselector selects the specific element..which we gives in paranthesis...like here it selects and gives 1st h2.
+document.querySelector('#title')
+     <h1 id=​"title" class=​"Heading">​…​</h1>​        //  we can select id just like we do in css (#idname)  #title here and we get it.
+<h1 id=​"title" class=​"Heading">​…​</h1>​             // we can also get class same as id by (.classname)  .heading 
+
+document.querySelector('input[type="password"]')
+     <input type=​"password">​                      // also get input field wala
+
+document.querySelector('p:first-child')
+    null                                        // so we can select anything  like first child etc it is just work like css selectors....gives null bcz recently it do not have any first child but we can  use furtherr..
+   
+   //we can also select any list by query selector with all list items
+
+document.querySelector('ul')
+        <ul>​<li>​…​</li>​<li>​…​</li>​<li>​…​</li>​</ul>​               // we can add further queries on this list
+const myul= document.querySelector('ul')
+       undefined                           // here we are storing ul in other var myul
+myul.querySelector('li')
+       <li>​…​</li>​                      // selecting li (list item)from ul(list) we know wese bhi ny query selector we get first element soi her we get only first listitem
+const turnGreen= myul.querySelector('li')
+turnGreen.style.backgroundColor="green"       // it turns background color of list item 1st into grreen
+      'green'
+turnGreen.style.padding="10px"
+      '10px'
+
+turnGreen.innerText                     
+    'one'
+turnGreen.innerText="five
+    'five'      
+
+//  Query selector all
+
+document.querySelectorAll('li')
+     NodeList(3) [li, li, li]
+const tempLiList= document.querySelectorAll('li')
+     undefined
+tempLiList
+     NodeList(3) [li, li, li]
+tempLiList.style.color="yellow"
+    VM147:1 Uncaught TypeError: Cannot set properties of undefined (setting 'color')
+    at <anonymous>:1:23             // it gives error whrn we try to change the color of list item 
+    (anonymous) @ VM147:1
+tempLiList[1].style.color="yellow"
+    'yellow'                        //  so ya here it changes list color because this is node list and it is not Array but it behaves like array... when we gives a index of list then it changes the color and the style works on it .. so we have to tell which list element have to change its color..
+                                   // so it is a big diffrence between queryselector and queryselectorAll that which datatype it returnss..
+tempLiList.forEach( function greeny(l) {
+    l.style.backgroundColor="green"
+} );
+     undefined                          
+                // there are methods ways to treat nodelist as arrays by which we can use nodelist as arrys....try to use forEach when use nodelist bcz we annot use methods like map etc of array so we have to convert the nodelist into array then we can do anything...
+
+        // getelementbyClassName
+
+document.getElementsByClassName('list-item')
+     HTMLCollection(4) [li.list-item, li.list-item, li.list-item, li.list-item]0: li.list-item1: li.list-item2: li.list-item3: li.list-itemlength: 4[[Prototype]]: HTMLCollection
+                //   here we get HTMLcollection which is diffrent from nodelist
+
+const tempclassList= document.getElementsByClassName('list-item')      
+    undefined
+tempclassList.forEach( function (li){
+ console.log('li')
+})
+    VM811:1 Uncaught TypeError: tempclassList.forEach is not a function
+    at <anonymous>:1:15
+    
+                // It is  htmlcollection which does not run loops so....we test it with forEach loop which gives error bcz HTMLcollection does not have Loops snd ForEach 
+                // if there is need of forEach we have to convert it in array and have to 
+                               
+Array.from(tempclassList)           // here the tempclassList htmlcollection coverted into array by from method..
+    (4) [li.list-item, li.list-item, li.list-item, li.list-item]
+
+const myconvertedArray= Array.from(tempclassList)
+    undefined
+myconvertedArray                   // here the converted array stored in myconvertedArray variable... 
+    (4) [li.list-item, li.list-item, li.list-item, li.list-item]
+
+const myconvertedArray= Array.from(tempclassList)
+
+myconvertedArray.forEach( function (li){
+    li.style.color='orange'
+})
+       undefined
+    
+                   //     practising on Wikipedia JS webpage
+const allH2 = document.querySelectorAll('h2')
+allH2[0].innerText
+    ''
+allH2[2].innerText
+    'Trademark'
+allH2[1].innerText
+    'History'
+
+   // selecting class by querySelectorAll
+ const myH3= document.querySelectorAll('.mw-headline')
+myH3[2].innerText
+       error
+
+
+myH3.forEach( function (h){
+ h.style.backgroundColor='red'     
+ h.padding ='10px;                  
+ h.innerText = "Hadiya"            
+  })
+      Uncaught SyntaxError: Unexpected identifier 'h'
+
+
+
+
+-->
