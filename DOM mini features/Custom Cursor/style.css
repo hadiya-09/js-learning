@@ -1,0 +1,31 @@
+*{
+    box-sizing: border-box;
+    font-family:Verdana, Geneva, Tahoma, sans-serif;
+}
+html,body{
+    height: 100%;
+    width: 100%;
+}
+#main{
+    height: 100%;
+    width: 100%;
+    background-color: black;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.cursor{
+    height: 20px;
+    width: 20px;
+    background-color: rgb(240, 240, 240);
+    border-radius: 50%;
+    position: absolute;
+    mix-blend-mode: difference;
+    
+}
+h1{
+    font-size: 6vw;
+    font-weight: 800;
+    
+}
